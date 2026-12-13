@@ -1,0 +1,842 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E1014">
+<title>ختمة — كارت مكافآت لمحل الحلاقة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0E1014; --panel:#161A20; --panel2:#1C2129; --line:#2A3039;
+  --cream:#F3EEE3; --muted:#9BA3AF; --gold:#D9B25F; --gold-2:#B98F3E; --ok:#6FBF8B; --warn:#E2A05C;
+  --r:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--ink); color:var(--cream);
+  font-family:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  font-size:16px; line-height:1.6; min-height:100vh;
+  background-image:radial-gradient(120% 60% at 50% -10%, rgba(217,178,95,.14), transparent 60%);
+  background-repeat:no-repeat;
+}
+.wrap{max-width:460px;margin:0 auto;padding:18px 18px 44px}
+a{color:var(--gold);text-decoration:none}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0 14px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:19px;letter-spacing:.2px}
+.logo .mark{width:30px;height:30px;border-radius:50%;border:1.5px dashed var(--gold);display:grid;place-items:center;color:var(--gold);font-size:13px;font-weight:700}
+.logo small{display:block;font-size:10px;letter-spacing:2px;color:var(--muted);font-weight:500;margin-top:-4px}
+.card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.card+.card{margin-top:14px}
+h1{font-size:27px;line-height:1.35;margin:14px 0 8px;font-weight:700}
+h2{font-size:17px;margin:0 0 10px;font-weight:600}
+h3{font-size:15px;margin:0 0 6px;font-weight:600}
+p{margin:0 0 10px}
+.sub{color:var(--muted);font-size:15px}
+.tiny{font-size:12.5px;color:var(--muted);line-height:1.7}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;border:0;border-radius:14px;
+  background:linear-gradient(180deg,var(--gold),var(--gold-2));color:#20180A;font-family:inherit;font-size:16.5px;font-weight:700;cursor:pointer}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--cream);font-weight:600}
+.btn.quiet{background:transparent;border:0;color:var(--muted);font-weight:500;min-height:40px;font-size:14px}
+.btn:disabled{opacity:.55}
+.field{display:block;margin:0 0 12px}
+.field span{display:block;font-size:13.5px;color:var(--muted);margin-bottom:6px}
+input,select,textarea{width:100%;min-height:50px;background:#101419;border:1px solid var(--line);border-radius:14px;
+  color:var(--cream);font-family:inherit;font-size:16px;padding:12px 14px;outline:none}
+input:focus,select:focus{border-color:var(--gold-2);box-shadow:0 0 0 3px rgba(217,178,95,.12)}
+.row{display:flex;gap:10px}
+.row>*{flex:1}
+.err{color:#F08A8A;font-size:13.5px;min-height:20px;margin-top:6px}
+.okmsg{color:var(--ok);font-size:13.5px;min-height:20px;margin-top:6px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.pill.gold{color:var(--gold);border-color:rgba(217,178,95,.4);background:rgba(217,178,95,.08)}
+.steps{counter-reset:s;margin:0;padding:0;list-style:none}
+.steps li{position:relative;padding:0 42px 16px 0;counter-increment:s}
+.steps li:before{content:counter(s);position:absolute;right:0;top:0;width:28px;height:28px;border-radius:50%;
+  border:1px solid rgba(217,178,95,.45);color:var(--gold);display:grid;place-items:center;font-size:13px;font-weight:700}
+.steps li:last-child{padding-bottom:0}
+.steps b{display:block;font-weight:600;margin-bottom:2px}
+.stampwrap{margin:6px 0 4px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.grid.g4{grid-template-columns:repeat(4,1fr)}
+.cell{position:relative;aspect-ratio:1;border-radius:50%;border:1.5px dashed #3A414B;display:grid;place-items:center;color:#4A515C;font-size:12px}
+.cell.on{border:1.5px solid var(--gold);background:radial-gradient(circle at 35% 30%,#E8C97E,var(--gold-2));color:#20180A;box-shadow:0 3px 10px rgba(217,178,95,.25)}
+.cell.on svg{width:44%;height:44%}
+.cell.next{border-color:rgba(217,178,95,.55);color:var(--gold)}
+.shophead{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.avatar{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:22px;font-weight:700;color:#20180A;
+  background:linear-gradient(180deg,var(--gold),var(--gold-2));flex:0 0 auto}
+.shophead .nm{font-size:18px;font-weight:700;line-height:1.3}
+.shophead .ar{font-size:12.5px;color:var(--muted)}
+.count{display:flex;align-items:baseline;gap:8px;margin:14px 0 2px}
+.count b{font-size:34px;font-weight:700;color:var(--gold);line-height:1}
+.count span{color:var(--muted);font-size:14px}
+.tabs{display:flex;gap:6px;background:#11151A;border:1px solid var(--line);border-radius:14px;padding:5px;margin-bottom:14px}
+.tabs button{flex:1;min-height:40px;border:0;border-radius:10px;background:transparent;color:var(--muted);font-family:inherit;font-size:14.5px;font-weight:600;cursor:pointer}
+.tabs button.on{background:var(--panel2);color:var(--cream)}
+.list{margin:0;padding:0;list-style:none}
+.list li{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.list li:last-child{border-bottom:0}
+.list .who{flex:1;min-width:0}
+.list .who b{display:block;font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.list .who span{font-size:12.5px;color:var(--muted);direction:ltr;text-align:right;display:block}
+.list .st{font-size:13px;color:var(--gold);font-weight:600;white-space:nowrap}
+.qrbox{background:#fff;border-radius:16px;padding:14px;display:grid;place-items:center}
+.qrbox svg{width:100%;height:auto;display:block;max-width:320px}
+.poster{background:#fff;color:#0E1014;border-radius:20px;padding:22px 18px;text-align:center}
+.poster h2{color:#0E1014;font-size:20px;margin:0 0 2px}
+.poster .ar{color:#5A6270;font-size:13px;margin-bottom:14px}
+.poster .lnk{direction:ltr;font-size:10.5px;color:#7A828E;word-break:break-all;margin-top:10px}
+.badge{display:inline-block;font-size:11.5px;padding:3px 9px;border-radius:999px;background:rgba(217,178,95,.12);color:var(--gold);border:1px solid rgba(217,178,95,.3)}
+.skel{height:110px;border-radius:16px;background:linear-gradient(90deg,#151920,#1B2029,#151920);background-size:200% 100%;animation:sk 1.2s infinite}
+@keyframes sk{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;background:#1F2530;border:1px solid var(--line);color:var(--cream);
+  padding:12px 18px;border-radius:14px;font-size:14.5px;box-shadow:0 12px 30px rgba(0,0,0,.4);opacity:0;transition:opacity .2s,transform .2s;z-index:50;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(-4px)}
+.foot{margin-top:22px;text-align:center;font-size:12px;color:#5F6772;line-height:1.8}
+.divider{height:1px;background:var(--line);margin:14px 0}
+@media print{body{background:#fff}.wrap{padding:0;max-width:none}.no-print{display:none!important}.poster{box-shadow:none;border:0}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="toast" id="toast"></div>
+<script>
+/* ختمة — مولّد QR بسيط (byte mode, ECC M, v1..v10). بدون أي اعتماد خارجي. */
+(function (root) {
+  var ECC_M = {
+    1:  [[1, 26, 16]],
+    2:  [[1, 44, 28]],
+    3:  [[1, 70, 44]],
+    4:  [[2, 50, 32]],
+    5:  [[2, 67, 43]],
+    6:  [[4, 43, 27]],
+    7:  [[4, 49, 31]],
+    8:  [[2, 60, 38], [2, 61, 39]],
+    9:  [[3, 58, 36], [2, 59, 37]],
+    10: [[4, 69, 43], [1, 70, 44]]
+  };
+  var ALIGN = { 1: [], 2: [6, 18], 3: [6, 22], 4: [6, 26], 5: [6, 30], 6: [6, 34], 7: [6, 22, 38], 8: [6, 24, 42], 9: [6, 26, 46], 10: [6, 28, 50] };
+  var REMAINDER = { 1: 0, 2: 7, 3: 7, 4: 7, 5: 7, 6: 7, 7: 0, 8: 0, 9: 0, 10: 0 };
+
+  function utf8Bytes(str) {
+    var out = [], i, c;
+    for (i = 0; i < str.length; i++) {
+      c = str.charCodeAt(i);
+      if (c < 0x80) out.push(c);
+      else if (c < 0x800) { out.push(0xc0 | (c >> 6), 0x80 | (c & 63)); }
+      else if (c >= 0xd800 && c <= 0xdbff) {
+        var c2 = str.charCodeAt(++i);
+        var cp = 0x10000 + ((c - 0xd800) << 10) + (c2 - 0xdc00);
+        out.push(0xf0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));
+      } else { out.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63)); }
+    }
+    return out;
+  }
+
+  function dataCapacityBits(v) {
+    var total = 0, i;
+    for (i = 0; i < ECC_M[v].length; i++) total += ECC_M[v][i][0] * ECC_M[v][i][2];
+    return total * 8;
+  }
+
+  function chooseVersion(byteLen) {
+    for (var v = 1; v <= 10; v++) {
+      var ccBits = v < 10 ? 8 : 16;
+      var need = 4 + ccBits + byteLen * 8;
+      if (need <= dataCapacityBits(v)) return v;
+    }
+    throw new Error('QR data too long');
+  }
+
+  function buildData(bytes, v) {
+    var bits = [];
+    function push(val, len) { for (var i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); }
+    push(4, 4); // byte mode
+    push(bytes.length, v < 10 ? 8 : 16);
+    for (var i = 0; i < bytes.length; i++) push(bytes[i], 8);
+    var cap = dataCapacityBits(v);
+    var term = Math.min(4, cap - bits.length);
+    push(0, term);
+    while (bits.length % 8 !== 0) bits.push(0);
+    var dataCw = [];
+    for (i = 0; i < bits.length; i += 8) {
+      var b = 0;
+      for (var j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+      dataCw.push(b);
+    }
+    var pad = [0xEC, 0x11], p = 0;
+    while (dataCw.length * 8 < cap) { dataCw.push(pad[p % 2]); p++; }
+    return dataCw;
+  }
+
+  var EXP = [], LOG = [];
+  (function () {
+    var x = 1;
+    for (var i = 0; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11d; }
+    for (i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+  })();
+  function gmul(a, b) { if (a === 0 || b === 0) return 0; return EXP[(LOG[a] + LOG[b]) % 255]; }
+  function rsGenPoly(n) {
+    var poly = [1];
+    for (var i = 0; i < n; i++) {
+      var next = new Array(poly.length + 1).fill(0);
+      for (var j = 0; j < poly.length; j++) {
+        next[j] ^= gmul(poly[j], 1);
+        next[j + 1] ^= gmul(poly[j], EXP[i]);
+      }
+      poly = next;
+    }
+    return poly;
+  }
+  function rsRemainder(data, eccLen) {
+    var gen = rsGenPoly(eccLen);
+    var res = data.slice().concat(new Array(eccLen).fill(0));
+    for (var i = 0; i < data.length; i++) {
+      var factor = res[i];
+      if (factor === 0) continue;
+      for (var j = 0; j < gen.length; j++) res[i + j] ^= gmul(gen[j], factor);
+    }
+    return res.slice(data.length);
+  }
+
+  function interleave(dataCw, v) {
+    var spec = ECC_M[v], blocks = [], offset = 0, i, b;
+    for (i = 0; i < spec.length; i++) {
+      var n = spec[i][0], dlen = spec[i][2], elen = spec[i][1] - dlen;
+      for (b = 0; b < n; b++) {
+        var d = dataCw.slice(offset, offset + dlen); offset += dlen;
+        blocks.push({ d: d, e: rsRemainder(d, elen) });
+      }
+    }
+    var out = [], maxD = 0, maxE = 0;
+    for (i = 0; i < blocks.length; i++) { maxD = Math.max(maxD, blocks[i].d.length); maxE = Math.max(maxE, blocks[i].e.length); }
+    for (i = 0; i < maxD; i++) for (b = 0; b < blocks.length; b++) if (i < blocks[b].d.length) out.push(blocks[b].d[i]);
+    for (i = 0; i < maxE; i++) for (b = 0; b < blocks.length; b++) if (i < blocks[b].e.length) out.push(blocks[b].e[i]);
+    return out;
+  }
+
+  function bchFormat(maskIdx) {
+    var data = (0 << 3) | maskIdx; // ECC level M = 00
+    var rem = data << 10;
+    for (var i = 14; i >= 10; i--) if ((rem >> i) & 1) rem ^= 0x537 << (i - 10);
+    return ((data << 10) | rem) ^ 0x5412;
+  }
+  function bchVersion(v) {
+    var rem = v << 12;
+    for (var i = 17; i >= 12; i--) if ((rem >> i) & 1) rem ^= 0x1f25 << (i - 12);
+    return (v << 12) | rem;
+  }
+
+  function makeMatrix(v, codewords, maskIdx) {
+    var size = 17 + 4 * v;
+    var m = [], fn = [], r, c;
+    for (r = 0; r < size; r++) { m.push(new Array(size).fill(0)); fn.push(new Array(size).fill(false)); }
+    function set(r, c, val) { m[r][c] = val ? 1 : 0; fn[r][c] = true; }
+    // finder patterns
+    function finder(r0, c0) {
+      for (r = -1; r <= 7; r++) for (c = -1; c <= 7; c++) {
+        var rr = r0 + r, cc = c0 + c;
+        if (rr < 0 || cc < 0 || rr >= size || cc >= size) continue;
+        var on = (r >= 0 && r <= 6 && (c === 0 || c === 6)) || (c >= 0 && c <= 6 && (r === 0 || r === 6)) || (r >= 2 && r <= 4 && c >= 2 && c <= 4);
+        set(rr, cc, on);
+      }
+    }
+    finder(0, 0); finder(0, size - 7); finder(size - 7, 0);
+    // timing
+    for (var i = 8; i < size - 8; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+    // alignment
+    var al = ALIGN[v];
+    for (var a = 0; a < al.length; a++) for (var b2 = 0; b2 < al.length; b2++) {
+      var ar = al[a], ac = al[b2];
+      if ((ar === 6 && ac === 6) || (ar === 6 && ac === size - 7) || (ar === size - 7 && ac === 6)) continue;
+      for (r = -2; r <= 2; r++) for (c = -2; c <= 2; c++) set(ar + r, ac + c, Math.max(Math.abs(r), Math.abs(c)) !== 1);
+    }
+    // format info areas reserved (write later)
+    function reserveFormat() {
+      for (var k = 0; k <= 8; k++) { if (k !== 6) { fn[8][k] = true; fn[k][8] = true; } }
+      fn[8][8] = true;
+      for (k = 0; k < 8; k++) { fn[8][size - 1 - k] = true; fn[size - 1 - k][8] = true; }
+    }
+    reserveFormat();
+    if (v >= 7) {
+      for (var k2 = 0; k2 < 18; k2++) {
+        var rr2 = Math.floor(k2 / 3), cc2 = k2 % 3;
+        fn[size - 11 + cc2][rr2] = true;
+        fn[rr2][size - 11 + cc2] = true;
+      }
+    }
+    // place data
+    var bitIdx = 0, totalBits = codewords.length * 8 + REMAINDER[v];
+    var upward = true;
+    for (var col = size - 1; col > 0; col -= 2) {
+      if (col === 6) col--;
+      for (var rowStep = 0; rowStep < size; rowStep++) {
+        var row = upward ? size - 1 - rowStep : rowStep;
+        for (var cStep = 0; cStep < 2; cStep++) {
+          var cc3 = col - cStep;
+          if (fn[row][cc3]) continue;
+          var bit = 0;
+          if (bitIdx < totalBits) {
+            var byteI = bitIdx >> 3, bitI = 7 - (bitIdx & 7);
+            bit = byteI < codewords.length ? (codewords[byteI] >> bitI) & 1 : 0;
+            bitIdx++;
+          }
+          m[row][cc3] = bit;
+        }
+      }
+      upward = !upward;
+    }
+    // apply mask
+    for (r = 0; r < size; r++) for (c = 0; c < size; c++) {
+      if (fn[r][c]) continue;
+      var inv = false;
+      switch (maskIdx) {
+        case 0: inv = (r + c) % 2 === 0; break;
+        case 1: inv = r % 2 === 0; break;
+        case 2: inv = c % 3 === 0; break;
+        case 3: inv = (r + c) % 3 === 0; break;
+        case 4: inv = (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0; break;
+        case 5: inv = ((r * c) % 2) + ((r * c) % 3) === 0; break;
+        case 6: inv = (((r * c) % 2) + ((r * c) % 3)) % 2 === 0; break;
+        case 7: inv = (((r + c) % 2) + ((r * c) % 3)) % 2 === 0; break;
+      }
+      if (inv) m[r][c] ^= 1;
+    }
+    // format info (two copies, LSB-first per bit index)
+    var fmt = bchFormat(maskIdx);
+    var bit = function (i) { return (fmt >> i) & 1; };
+    for (var k3 = 0; k3 <= 5; k3++) m[k3][8] = bit(k3);
+    m[7][8] = bit(6);
+    m[8][8] = bit(7);
+    m[8][7] = bit(8);
+    for (k3 = 9; k3 <= 14; k3++) m[8][14 - k3] = bit(k3);
+    for (k3 = 0; k3 <= 7; k3++) m[8][size - 1 - k3] = bit(k3);
+    for (k3 = 8; k3 <= 14; k3++) m[size - 15 + k3][8] = bit(k3);
+    m[size - 8][8] = 1; // dark module
+    // version info
+    if (v >= 7) {
+      var ver = bchVersion(v);
+      for (var k4 = 0; k4 < 18; k4++) {
+        var bitv = (ver >> k4) & 1;
+        var rr4 = Math.floor(k4 / 3), cc4 = k4 % 3;
+        m[size - 11 + cc4][rr4] = bitv;
+        m[rr4][size - 11 + cc4] = bitv;
+      }
+    }
+    return m;
+  }
+
+  function penalty(m) {
+    var size = m.length, score = 0, r, c, i;
+    for (r = 0; r < size; r++) {
+      var run = 1;
+      for (c = 1; c < size; c++) {
+        if (m[r][c] === m[r][c - 1]) run++;
+        else { if (run >= 5) score += 3 + (run - 5); run = 1; }
+      }
+      if (run >= 5) score += 3 + (run - 5);
+    }
+    for (c = 0; c < size; c++) {
+      run = 1;
+      for (r = 1; r < size; r++) {
+        if (m[r][c] === m[r - 1][c]) run++;
+        else { if (run >= 5) score += 3 + (run - 5); run = 1; }
+      }
+      if (run >= 5) score += 3 + (run - 5);
+    }
+    for (r = 0; r < size - 1; r++) for (c = 0; c < size - 1; c++) {
+      var v = m[r][c];
+      if (v === m[r][c + 1] && v === m[r + 1][c] && v === m[r + 1][c + 1]) score += 3;
+    }
+    var pat1 = [1,0,1,1,1,0,1,0,0,0,0], pat2 = [0,0,0,0,1,0,1,1,1,0,1];
+    function match(arr, start, pat) {
+      for (var k = 0; k < pat.length; k++) if (arr[start + k] !== pat[k]) return false;
+      return true;
+    }
+    for (r = 0; r < size; r++) {
+      var rowArr = m[r];
+      for (c = 0; c + 11 <= size; c++) if (match(rowArr, c, pat1) || match(rowArr, c, pat2)) score += 40;
+    }
+    for (c = 0; c < size; c++) {
+      var colArr = [];
+      for (r = 0; r < size; r++) colArr.push(m[r][c]);
+      for (i = 0; i + 11 <= size; i++) if (match(colArr, i, pat1) || match(colArr, i, pat2)) score += 40;
+    }
+    var dark = 0;
+    for (r = 0; r < size; r++) for (c = 0; c < size; c++) dark += m[r][c];
+    var pct = dark * 100 / (size * size);
+    score += Math.floor(Math.abs(pct - 50) / 5) * 10;
+    return score;
+  }
+
+  function encode(text) {
+    var bytes = utf8Bytes(text);
+    var v = chooseVersion(bytes.length);
+    var dataCw = buildData(bytes, v);
+    var all = interleave(dataCw, v);
+    var best = null, bestScore = Infinity;
+    for (var mask = 0; mask < 8; mask++) {
+      var m = makeMatrix(v, all, mask);
+      var s = penalty(m);
+      if (s < bestScore) { bestScore = s; best = m; }
+    }
+    return best;
+  }
+
+  function toSVG(matrix, opts) {
+    opts = opts || {};
+    var quiet = opts.quiet == null ? 4 : opts.quiet;
+    var size = matrix.length;
+    var dim = size + quiet * 2;
+    var path = [];
+    for (var r = 0; r < size; r++) for (var c = 0; c < size; c++) if (matrix[r][c]) path.push('M' + (c + quiet) + ' ' + (r + quiet) + 'h1v1h-1z');
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + dim + ' ' + dim + '" shape-rendering="crispEdges">' +
+      '<rect width="' + dim + '" height="' + dim + '" fill="' + (opts.light || '#ffffff') + '"/>' +
+      '<path d="' + path.join('') + '" fill="' + (opts.dark || '#000000') + '"/></svg>';
+  }
+
+  var api = { encode: encode, toSVG: toSVG };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.KhatmaQR = api;
+})(typeof window !== 'undefined' ? window : this);
+
+</script>
+<script>
+/* ============ core ============ */
+var APP = document.getElementById('app');
+var TOAST = document.getElementById('toast');
+var API = (location.hostname.indexOf('google') >= 0) ? location.href.split('#')[0].split('?')[0] : '/api';
+var DEMO_SLUG = 'demo';
+var state = { shop:null, customer:null };
+
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function toast(msg){ TOAST.textContent = msg; TOAST.classList.add('show'); clearTimeout(TOAST._t); TOAST._t = setTimeout(function(){ TOAST.classList.remove('show'); }, 2400); }
+function fmtDate(ts){
+  if(!ts) return '';
+  var d = new Date(ts);
+  try { return d.toLocaleDateString('ar-EG', {day:'numeric', month:'long'}); } catch(e){ return d.toISOString().slice(0,10); }
+}
+function normalizePhone(v){
+  var s = String(v||'').replace(/[^\d+]/g,'');
+  if(s.indexOf('+20')===0) s = '0' + s.slice(3);
+  if(s.indexOf('0020')===0) s = '0' + s.slice(4);
+  return s;
+}
+function validPhone(v){ var s = normalizePhone(v); return /^01[0-9]{9}$/.test(s); }
+
+var SUPA = { url: 'https://skaqochpsufekvydxfaj.supabase.co', key: 'sb_publishable_NpVI6kJMWaFmXr5l6sLmyA_IQ7PtzS4' };
+function api(payload){
+  if (SUPA.url && SUPA.url.indexOf('__') !== 0) {
+    return fetch(SUPA.url.replace(/\/$/,'') + '/rest/v1/rpc/khatma_' + payload.action, {
+      method:'POST',
+      headers:{'Content-Type':'application/json','apikey':SUPA.key,'Authorization':'Bearer '+SUPA.key},
+      body: JSON.stringify({ p: payload })
+    }).then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json(); });
+  }
+  if (window.google && google.script && google.script.run) {
+    return new Promise(function(res, rej){
+      google.script.run.withSuccessHandler(function(r){
+        try { res(typeof r === 'string' ? JSON.parse(r) : r); } catch(e){ rej(e); }
+      }).withFailureHandler(function(e){ rej(e); }).handle(JSON.stringify(payload));
+    });
+  }
+  return fetch(API, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(payload)})
+    .then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json(); });
+}
+
+function topBar(right){
+  return '<div class="top"><a class="logo" href="#/">' +
+    '<span class="mark">خ</span><span>ختمة<small>KHATMA</small></span></a>' +
+    '<div>' + (right || '<span class="pill">نسخة أولى</span>') + '</div></div>';
+}
+function stampGrid(stamps, need){
+  var cols = need <= 8 ? 4 : 5;
+  var out = '<div class="grid' + (cols === 4 ? ' g4' : '') + '">';
+  for (var i = 0; i < need; i++) {
+    var on = i < stamps;
+    var next = i === stamps && stamps < need;
+    out += '<div class="cell' + (on ? ' on' : (next ? ' next' : '')) + '">' +
+      (on ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>' : (i + 1)) +
+      '</div>';
+  }
+  return out + '</div>';
+}
+
+/* ============ landing ============ */
+function renderLanding(){
+  APP.innerHTML = topBar() +
+    '<h1>كارت مكافآت لمحل الحلاقة.<br>من غير تطبيق.</h1>' +
+    '<p class="sub">العميل بيصوّر كود QR على الكاشير، بيفتح كارت أختامه على موبايله، وكل حلاقة بتتحسب ختمة. لما الكارت يكمل، المحل بيديله مكافأته.</p>' +
+    '<div class="card">' +
+      '<ol class="steps">' +
+        '<li><b>المحل بيحط الكود على الكاشير</b><span class="tiny">كود مطبوع أو على استيكر، مالوش علاقة بأي تطبيق.</span></li>' +
+        '<li><b>العميل بيصوّره ويسيب رقمه</b><span class="tiny">مرة واحدة بس، وبعدها كارت أختامه بيفتح على طول.</span></li>' +
+        '<li><b>كل حلاقة = ختمة</b><span class="tiny">صاحب المحل بيدّي الختمة من صفحته، والمكافأة بتتحدد براحته.</span></li>' +
+      '</ol>' +
+    '</div>' +
+    '<div class="card">' +
+      '<h2>شوفها شغالة</h2>' +
+      '<p class="tiny" style="margin-bottom:14px">محل تجريبي فيه عملاء وأختام وهمية، عشان تشوف الشكل النهائي.</p>' +
+      '<a class="btn" href="#/' + DEMO_SLUG + '">جرّب المحل التجريبي</a>' +
+      '<div style="height:10px"></div>' +
+      '<a class="btn ghost" href="#/new">عندك محل؟ اعمل محلك</a>' +
+    '</div>' +
+    '<div class="foot">ختمة — نسخة أولى.<br>بيانات المحل التجريبي وهمية للعرض.</div>';
+}
+
+/* ============ customer ============ */
+function renderCustomer(slug){
+  APP.innerHTML = topBar('<a class="pill" href="#/">رجوع</a>') + '<div id="cbody"><div class="skel"></div><div style="height:12px"></div><div class="skel"></div></div>';
+  var saved = null;
+  try { saved = localStorage.getItem('khatma_phone_' + slug); } catch(e){}
+  api({action:'shop', slug:slug}).then(function(res){
+    if(!res.ok){ showNotFound(); return; }
+    state.shop = res.shop;
+    if(saved) loadCard(slug, saved); else phoneForm(slug, '');
+  }).catch(function(){ showNet(); });
+}
+
+function showNotFound(){
+  APP.innerHTML = topBar('<a class="pill" href="#/">رجوع</a>') +
+    '<div class="card"><h2>المحل مش موجود</h2><p class="tiny">اتأكد من اللينك أو الكود اللي صوّرته.</p>' +
+    '<a class="btn ghost" href="#/">الصفحة الرئيسية</a></div>';
+}
+function showNet(){
+  document.getElementById('cbody').innerHTML = '<div class="card"><h2>مش قادر أوصل للسيرفر</h2><p class="tiny">جرّب تاني بعد شوية.</p></div>';
+}
+
+function phoneForm(slug, err){
+  var s = state.shop;
+  document.getElementById('cbody').innerHTML =
+    '<div class="card">' +
+      shopHeadHtml(s) +
+      '<div class="divider"></div>' +
+      '<h2>كارتك عند ' + esc(s.name) + '</h2>' +
+      '<p class="tiny" style="margin-bottom:14px">اكتب رقم موبايلك مرة واحدة. الكارت بيتحفظ على اسمه، وتقدر تفتحه من أي موبايل بنفس الرقم.</p>' +
+      '<label class="field"><span>رقم الموبايل</span>' +
+        '<input id="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01xxxxxxxxx" value="' + esc(err && err.value || '') + '"></label>' +
+      '<div class="err" id="perr">' + (err && err.msg ? esc(err.msg) : '') + '</div>' +
+      '<button class="btn" id="go">افتح كارتك</button>' +
+    '</div>' +
+    '<div class="foot">رقمك بيستخدم بس عشان المحل يلاقي كارتك. مفيش رسائل ولا إعلانات.</div>';
+  var inp = document.getElementById('phone');
+  document.getElementById('go').onclick = function(){
+    var v = normalizePhone(inp.value);
+    if(!validPhone(v)){ document.getElementById('perr').textContent = 'اكتب رقم موبايل مصري صحيح (11 رقم).'; return; }
+    loadCard(slug, v, true);
+  };
+  inp.addEventListener('keydown', function(e){ if(e.key === 'Enter') document.getElementById('go').click(); });
+}
+
+function shopHeadHtml(s){
+  var initial = s.initial || (s.name || '؟').trim().charAt(0);
+  return '<div class="shophead"><div class="avatar">' + esc(initial) + '</div>' +
+    '<div><div class="nm">' + esc(s.name) + '</div><div class="ar">' + esc(s.area || '') + '</div></div></div>';
+}
+
+function loadCard(slug, phone, remember){
+  document.getElementById('cbody').innerHTML = '<div class="skel"></div>';
+  api({action:'card', slug:slug, phone:phone}).then(function(res){
+    if(!res.ok){ phoneForm(slug, {msg:'مش قادر أفتح الكارت، جرّب تاني.'}); return; }
+    if(remember){ try { localStorage.setItem('khatma_phone_' + slug, phone); } catch(e){} }
+    state.customer = res.customer; state.shop = res.shop;
+    renderCard(slug, res.shop, res.customer);
+  }).catch(function(){ showNet(); });
+}
+
+function renderCard(slug, s, c){
+  var need = s.stamps, got = Math.min(c.stamps, need), done = c.stamps >= need, left = Math.max(need - c.stamps, 0);
+  var rewardLine = done
+    ? '<div class="card" style="border-color:rgba(217,178,95,.5);background:linear-gradient(180deg,rgba(217,178,95,.14),rgba(217,178,95,.04))">' +
+        '<h2 style="margin-bottom:4px">الكارت كامل ✓</h2>' +
+        '<p class="tiny" style="margin:0">قول لصاحب المحل يديك مكافأتك: <b style="color:var(--gold)">' + esc(s.reward) + '</b>. بعد ما تستلمها، الكارت بيبدأ من أول وجديد.</p></div>'
+    : '<div class="card"><div class="row" style="align-items:center"><div><div class="tiny">المكافأة</div><div style="font-weight:600;color:var(--gold)">' + esc(s.reward) + '</div></div>' +
+        '<div style="text-align:left"><div class="tiny">فاضل</div><div style="font-weight:600">' + left + ' ختمة</div></div></div></div>';
+
+  document.getElementById('cbody').innerHTML =
+    '<div class="card">' + shopHeadHtml(s) +
+      '<div class="count"><b>' + got + '</b><span>من ' + need + ' ختمة</span></div>' +
+      '<div class="stampwrap">' + stampGrid(got, need) + '</div>' +
+      (c.last ? '<p class="tiny" style="margin:12px 0 0">آخر زيارة: ' + esc(fmtDate(c.last)) + '</p>' : '<p class="tiny" style="margin:12px 0 0">لسه مفيش زيارات مسجّلة.</p>') +
+    '</div>' +
+    rewardLine +
+    '<div class="foot" style="margin-top:16px">' +
+      (c.name ? esc(c.name) + ' · ' : '') + '<span dir="ltr">' + esc(c.phone) + '</span><br>' +
+      '<a href="#" id="chg">تغيير الرقم</a> · <a href="#/admin/' + slug + '">صاحب المحل</a>' +
+    '</div>';
+  document.getElementById('chg').onclick = function(e){
+    e.preventDefault();
+    try { localStorage.removeItem('khatma_phone_' + slug); } catch(err){}
+    state.customer = null; phoneForm(slug, '');
+  };
+}
+
+/* ============ admin ============ */
+var AD = { slug:null, pin:null, data:null, tab:'stamp', q:'', open:null };
+
+function renderAdmin(slug){
+  if(AD.slug !== slug){ AD = {slug:slug, pin:null, data:null, tab:'stamp', q:'', open:null}; }
+  if(!AD.pin) return pinGate(slug);
+  loadAdmin();
+}
+
+function pinGate(slug, msg){
+  APP.innerHTML = topBar('<a class="pill" href="#/' + slug + '">كارت العميل</a>') +
+    '<div class="card">' +
+      '<h2>صفحة المحل</h2>' +
+      '<p class="tiny" style="margin-bottom:14px">ادخل الرقم السري بتاع المحل عشان تدّي أختام وتظبط الإعدادات.</p>' +
+      '<label class="field"><span>الرقم السري (4 أرقام)</span>' +
+      '<input id="pin" type="tel" inputmode="numeric" maxlength="4" placeholder="••••" style="letter-spacing:12px;text-align:center;font-size:22px"></label>' +
+      '<div class="err" id="perr">' + esc(msg || '') + '</div>' +
+      '<button class="btn" id="enter">دخول</button>' +
+    '</div>' +
+    '<div class="foot">الرقم السري الافتراضي للمحل التجريبي: <b dir="ltr">1234</b></div>';
+  var inp = document.getElementById('pin');
+  function go(){
+    var v = inp.value.replace(/\D/g,'');
+    if(v.length !== 4){ document.getElementById('perr').textContent = 'الرقم 4 أرقام.'; return; }
+    document.getElementById('perr').textContent = '';
+    AD.pin = v; loadAdmin();
+  }
+  document.getElementById('enter').onclick = go;
+  inp.addEventListener('keydown', function(e){ if(e.key === 'Enter') go(); });
+  setTimeout(function(){ inp.focus(); }, 120);
+}
+
+function loadAdmin(){
+  document.getElementById('app').innerHTML = topBar('<a class="pill" href="#/">خروج</a>') + '<div class="skel"></div>';
+  api({action:'admin', slug:AD.slug, pin:AD.pin}).then(function(res){
+    if(!res.ok){ AD.pin = null; pinGate(AD.slug, res.error === 'pin' ? 'الرقم السري غلط.' : 'مش قادر أفتح الصفحة.'); return; }
+    AD.data = res; renderDash();
+  }).catch(function(){ APP.innerHTML = topBar() + '<div class="card"><h2>مش قادر أوصل للسيرفر</h2></div>'; });
+}
+
+function renderDash(){
+  var s = AD.data.shop, cs = AD.data.customers || [];
+  var html = topBar('<a class="pill" href="#/qr/' + AD.slug + '">الكود</a>');
+  html += '<div class="card">' + shopHeadHtml(s) +
+    '<div class="row" style="margin-top:12px">' +
+      '<div><div class="tiny">عملاء</div><div style="font-size:20px;font-weight:700">' + (AD.data.stats ? AD.data.stats.customers : cs.length) + '</div></div>' +
+      '<div><div class="tiny">أختام الشهر</div><div style="font-size:20px;font-weight:700">' + (AD.data.stats ? AD.data.stats.stamps : 0) + '</div></div>' +
+      '<div><div class="tiny">مكافآت</div><div style="font-size:20px;font-weight:700;color:var(--gold)">' + (AD.data.stats ? AD.data.stats.rewards : 0) + '</div></div>' +
+    '</div></div>';
+  html += '<div class="tabs"><button data-tab="stamp" class="' + (AD.tab === 'stamp' ? 'on' : '') + '">الأختام</button>' +
+    '<button data-tab="set" class="' + (AD.tab === 'set' ? 'on' : '') + '">الإعدادات</button></div>';
+  html += '<div id="tabbody"></div>';
+  APP.innerHTML = html;
+  Array.prototype.forEach.call(document.querySelectorAll('.tabs button'), function(b){
+    b.onclick = function(){ AD.tab = b.getAttribute('data-tab'); renderDash(); };
+  });
+  if(AD.tab === 'stamp') renderStampTab(); else renderSetTab();
+}
+
+function renderStampTab(){
+  var s = AD.data.shop, cs = (AD.data.customers || []).slice();
+  var q = AD.q.trim();
+  if(q){ cs = cs.filter(function(c){ return (c.phone || '').indexOf(q) >= 0 || (c.name || '').indexOf(q) >= 0; }); }
+  cs.sort(function(a,b){ return (b.last || 0) - (a.last || 0); });
+  var body = '<div class="card">' +
+      '<label class="field" style="margin-bottom:8px"><span>دوّر بالرقم أو الاسم</span>' +
+      '<input id="q" type="search" placeholder="01xxxxxxxxx" value="' + esc(AD.q) + '"></label>' +
+      '<div class="tiny">أو دّي ختمة لرقم جديد على طول:</div>' +
+      '<div class="row" style="margin-top:8px"><input id="newphone" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx">' +
+      '<button class="btn" id="quick" style="max-width:120px">ختمة</button></div>' +
+      '<div class="err" id="qerr"></div>' +
+    '</div>';
+  body += '<div class="card"><h2>العملاء (' + cs.length + ')</h2>';
+  if(!cs.length){ body += '<p class="tiny">مفيش نتايج.</p>'; }
+  else {
+    body += '<ul class="list">';
+    cs.slice(0, 60).forEach(function(c){
+      body += '<li data-phone="' + esc(c.phone) + '"><div class="who"><b>' + esc(c.name || 'بدون اسم') + '</b>' +
+        '<span>' + esc(c.phone) + '</span></div><div class="st">' + c.stamps + '/' + s.stamps + '</div></li>';
+    });
+    body += '</ul>';
+  }
+  body += '</div>';
+  body += '<div id="detail"></div>';
+  document.getElementById('tabbody').innerHTML = body;
+
+  var qi = document.getElementById('q');
+  qi.oninput = function(){ AD.q = qi.value; var v = qi.value; renderStampTab(); var n = document.getElementById('q'); if(n){ n.value = v; n.focus(); } };
+  document.getElementById('quick').onclick = function(){
+    var v = normalizePhone(document.getElementById('newphone').value);
+    if(!validPhone(v)){ document.getElementById('qerr').textContent = 'رقم غير صحيح.'; return; }
+    doStamp(v);
+  };
+  Array.prototype.forEach.call(document.querySelectorAll('.list li'), function(li){
+    li.onclick = function(){ openCustomer(li.getAttribute('data-phone')); };
+  });
+  if(AD.open) openCustomer(AD.open);
+}
+
+function openCustomer(phone){
+  AD.open = phone;
+  var d = document.getElementById('detail');
+  if(!d) return;
+  d.innerHTML = '<div class="card"><div class="skel" style="height:80px"></div></div>';
+  api({action:'card', slug:AD.slug, phone:phone}).then(function(res){
+    if(!res.ok) return;
+    var s = res.shop, c = res.customer, done = c.stamps >= s.stamps;
+    d.innerHTML = '<div class="card">' +
+      '<div class="shophead" style="margin-bottom:6px"><div class="avatar">' + esc((c.name || '؟').charAt(0)) + '</div>' +
+      '<div><div class="nm">' + esc(c.name || 'بدون اسم') + '</div><div class="ar" dir="ltr">' + esc(c.phone) + '</div></div></div>' +
+      '<div class="count"><b>' + c.stamps + '</b><span>من ' + s.stamps + '</span></div>' +
+      stampGrid(c.stamps, s.stamps) +
+      '<div style="height:14px"></div>' +
+      '<button class="btn" id="stamp">دّي ختمة</button>' +
+      (done ? '<div style="height:10px"></div><button class="btn ghost" id="redeem">استبدل المكافأة وابدأ كارت جديد</button>' : '') +
+      '<div class="okmsg" id="dmsg"></div>' +
+    '</div>';
+    document.getElementById('stamp').onclick = function(){
+      var b = this; b.disabled = true;
+      api({action:'stamp', slug:AD.slug, pin:AD.pin, phone:phone}).then(function(r){
+        b.disabled = false;
+        if(!r.ok){ document.getElementById('dmsg').textContent = 'حصلت مشكلة، جرّب تاني.'; return; }
+        toast('تمت الختمة — ' + r.customer.stamps + ' من ' + r.shop.stamps);
+        loadAdmin();
+      }).catch(function(){ b.disabled = false; });
+    };
+    var rb = document.getElementById('redeem');
+    if(rb) rb.onclick = function(){
+      rb.disabled = true;
+      api({action:'redeem', slug:AD.slug, pin:AD.pin, phone:phone}).then(function(r){
+        if(!r.ok){ rb.disabled = false; return; }
+        toast('اتسجلت المكافأة ✓');
+        AD.open = null; loadAdmin();
+      }).catch(function(){ rb.disabled = false; });
+    };
+  });
+}
+
+function doStamp(phone){
+  api({action:'stamp', slug:AD.slug, pin:AD.pin, phone:phone}).then(function(r){
+    if(!r.ok){ toast('حصلت مشكلة'); return; }
+    toast('تمت الختمة — ' + r.customer.stamps + ' من ' + r.shop.stamps);
+    AD.open = phone; loadAdmin();
+  });
+}
+
+function renderSetTab(){
+  var s = AD.data.shop;
+  document.getElementById('tabbody').innerHTML =
+    '<div class="card">' +
+      '<h2>بيانات المحل</h2>' +
+      '<label class="field"><span>اسم المحل</span><input id="s_name" value="' + esc(s.name) + '"></label>' +
+      '<label class="field"><span>المنطقة</span><input id="s_area" value="' + esc(s.area || '') + '"></label>' +
+      '<div class="row"><label class="field"><span>عدد الأختام</span><input id="s_stamps" type="number" min="4" max="12" value="' + s.stamps + '"></label>' +
+      '<label class="field"><span>الرقم السري</span><input id="s_pin" type="tel" inputmode="numeric" maxlength="4" value="' + esc(AD.pin) + '"></label></div>' +
+      '<label class="field"><span>المكافأة</span><input id="s_reward" value="' + esc(s.reward) + '"></label>' +
+      '<div class="err" id="serr"></div><div class="okmsg" id="sok"></div>' +
+      '<button class="btn" id="save">حفظ</button>' +
+    '</div>' +
+    '<div class="card"><h2>كود المحل</h2><p class="tiny">الكود اللي بيتحط على الكاشير، واللينك اللي جواه.</p>' +
+      '<a class="btn ghost" href="#/qr/' + AD.slug + '">شوف واطبع الكود</a></div>' +
+    '<div class="card"><h2>الخروج</h2><p class="tiny">الصفحة دي بتفضل مقفولة بعد ما تقفلها.</p>' +
+      '<button class="btn ghost" id="logout">خروج من صفحة المحل</button></div>';
+  document.getElementById('save').onclick = function(){
+    var name = document.getElementById('s_name').value.trim();
+    var area = document.getElementById('s_area').value.trim();
+    var stamps = parseInt(document.getElementById('s_stamps').value, 10);
+    var pin = document.getElementById('s_pin').value.replace(/\D/g,'');
+    var reward = document.getElementById('s_reward').value.trim();
+    if(!name || !reward){ document.getElementById('serr').textContent = 'الاسم والمكافأة مطلوبين.'; return; }
+    if(!(stamps >= 4 && stamps <= 12)){ document.getElementById('serr').textContent = 'عدد الأختام من 4 لـ 12.'; return; }
+    if(pin.length !== 4){ document.getElementById('serr').textContent = 'الرقم السري 4 أرقام.'; return; }
+    document.getElementById('serr').textContent = '';
+    api({action:'save', slug:AD.slug, pin:AD.pin, patch:{name:name, area:area, stamps:stamps, reward:reward, pin:pin}}).then(function(r){
+      if(!r.ok){ document.getElementById('serr').textContent = 'مش قادر أحفظ.'; return; }
+      AD.pin = pin; toast('اتحفظ ✓'); loadAdmin();
+    });
+  };
+  document.getElementById('logout').onclick = function(){ AD.pin = null; AD.data = null; renderAdmin(AD.slug); };
+}
+
+/* ============ QR poster ============ */
+function customerLink(slug){
+  return location.origin + location.pathname + '#/' + slug;
+}
+function renderQR(slug){
+  APP.innerHTML = topBar('<a class="pill" href="#/admin/' + slug + '">رجوع</a>') + '<div id="qbody"><div class="skel"></div></div>';
+  api({action:'shop', slug:slug}).then(function(res){
+    if(!res.ok){ showNotFound(); return; }
+    var s = res.shop, link = customerLink(slug);
+    var svg = '';
+    try { svg = KhatmaQR.toSVG(KhatmaQR.encode(link), {quiet:4, dark:'#0E1014', light:'#ffffff'}); }
+    catch(e){ svg = '<div class="tiny">تعذر توليد الكود</div>'; }
+    document.getElementById('qbody').innerHTML =
+      '<div class="poster">' +
+        '<div style="font-size:12px;letter-spacing:3px;color:#8A929E;margin-bottom:8px">ختمة</div>' +
+        '<h2>' + esc(s.name) + '</h2>' +
+        '<div class="ar">' + esc(s.area || '') + '</div>' +
+        '<div class="qrbox" style="padding:0">' + svg + '</div>' +
+        '<div style="margin-top:14px;font-size:16px;font-weight:600">امسح الكود وخد كارت أختامك</div>' +
+        '<div class="ar" style="margin-top:2px">كل حلاقة = ختمة · ' + s.stamps + ' أختام = ' + esc(s.reward) + '</div>' +
+        '<div class="lnk">' + esc(link) + '</div>' +
+      '</div>' +
+      '<div class="no-print">' +
+        '<div style="height:14px"></div>' +
+        '<button class="btn" onclick="window.print()">اطبع البوستر</button>' +
+        '<div style="height:10px"></div>' +
+        '<div class="tiny" style="text-align:center">اطبعه بحجم A5 وحطه على الكاشير، أو ابعته لأي حد عايز يجرّب.</div>' +
+      '</div>';
+  }).catch(function(){ showNet(); });
+}
+
+/* ============ new shop ============ */
+function renderNew(){
+  APP.innerHTML = topBar('<a class="pill" href="#/">رجوع</a>') +
+    '<div class="card">' +
+      '<h2>محل جديد</h2>' +
+      '<p class="tiny" style="margin-bottom:14px">اكتب بيانات المحل، وهتاخد لينك + كود QR + رقم سري لصفحة المحل.</p>' +
+      '<label class="field"><span>اسم المحل</span><input id="n_name" placeholder="مثال: صالون النخبة"></label>' +
+      '<label class="field"><span>المنطقة</span><input id="n_area" placeholder="السويس — الأربعين"></label>' +
+      '<div class="row"><label class="field"><span>عدد الأختام</span><input id="n_stamps" type="number" min="4" max="12" value="8"></label>' +
+      '<label class="field"><span>الرقم السري</span><input id="n_pin" type="tel" inputmode="numeric" maxlength="4" placeholder="4 أرقام"></label></div>' +
+      '<label class="field"><span>المكافأة</span><input id="n_reward" value="حلاقة مجانية"></label>' +
+      '<div class="err" id="nerr"></div>' +
+      '<button class="btn" id="create">اعمل المحل</button>' +
+    '</div>';
+  document.getElementById('create').onclick = function(){
+    var name = document.getElementById('n_name').value.trim();
+    var area = document.getElementById('n_area').value.trim();
+    var stamps = parseInt(document.getElementById('n_stamps').value, 10) || 8;
+    var pin = document.getElementById('n_pin').value.replace(/\D/g,'');
+    var reward = document.getElementById('n_reward').value.trim() || 'حلاقة مجانية';
+    if(!name){ document.getElementById('nerr').textContent = 'اكتب اسم المحل.'; return; }
+    if(pin.length !== 4){ document.getElementById('nerr').textContent = 'الرقم السري 4 أرقام.'; return; }
+    if(stamps < 4 || stamps > 12){ document.getElementById('nerr').textContent = 'عدد الأختام من 4 لـ 12.'; return; }
+    document.getElementById('nerr').textContent = '';
+    api({action:'create', shop:{name:name, area:area, stamps:stamps, reward:reward, pin:pin}}).then(function(r){
+      if(!r.ok){ document.getElementById('nerr').textContent = r.error === 'exists' ? 'الاسم مستخدم، جرّب اسم تاني.' : 'مش قادر أعمل المحل.'; return; }
+      var slug = r.shop.slug;
+      APP.innerHTML = topBar() + '<div class="card"><h2>المحل جاهز ✓</h2>' +
+        '<p class="tiny">الرقم السري: <b dir="ltr">' + esc(pin) + '</b> — احفظه، هو مفتاح صفحة المحل.</p>' +
+        '<a class="btn" href="#/admin/' + slug + '">افتح صفحة المحل</a><div style="height:10px"></div>' +
+        '<a class="btn ghost" href="#/qr/' + slug + '">كود الكاشير</a><div style="height:10px"></div>' +
+        '<a class="btn quiet" href="#/' + slug + '">شوف كارت العميل</a></div>';
+    }).catch(function(){ document.getElementById('nerr').textContent = 'مش قادر أوصل للسيرفر.'; });
+  };
+}
+
+/* ============ router ============ */
+function route(){
+  var h = location.hash.replace(/^#\/?/, '');
+  var parts = h.split('/').filter(Boolean);
+  window.scrollTo(0, 0);
+  if(!parts.length) return renderLanding();
+  if(parts[0] === 'new') return renderNew();
+  if(parts[0] === 'admin' && parts[1]) return renderAdmin(parts[1]);
+  if(parts[0] === 'qr' && parts[1]) return renderQR(parts[1]);
+  return renderCustomer(parts[0]);
+}
+window.addEventListener('hashchange', route);
+route();
+</script>
+</body>
+</html>
