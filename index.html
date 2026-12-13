@@ -117,6 +117,9 @@ input:focus,select:focus{border-color:var(--gold-2);box-shadow:0 0 0 3px rgba(21
 .mini button{flex:1;min-height:40px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--cream);font-family:inherit;font-size:13.5px;cursor:pointer}
 .mini button.ok{border-color:rgba(111,191,139,.5);color:var(--ok)}
 .mini button.bad{border-color:rgba(240,138,138,.45);color:#F08A8A}
+.cbar{margin-top:12px;padding:12px;border-radius:12px;border:1px solid rgba(217,178,95,.35);background:rgba(217,178,95,.08)}
+.cbar .q{font-size:14.5px;font-weight:600;color:var(--cream);margin-bottom:2px}
+.cbar .hint{font-size:12px;color:var(--muted)}
 .brow{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
 .brow:last-child{border-bottom:0}
 .brow .qn{width:34px;height:34px;border-radius:10px;background:rgba(217,178,95,.14);color:var(--gold);display:grid;place-items:center;font-weight:700;font-size:14px;flex:0 0 auto}
@@ -133,307 +136,6 @@ input:focus,select:focus{border-color:var(--gold-2);box-shadow:0 0 0 3px rgba(21
 <body>
 <div class="wrap" id="app"></div>
 <div class="toast" id="toast"></div>
-<script>
-/* ختمة — مولّد QR بسيط (byte mode, ECC M, v1..v10). بدون أي اعتماد خارجي. */
-(function (root) {
-  var ECC_M = {
-    1:  [[1, 26, 16]],
-    2:  [[1, 44, 28]],
-    3:  [[1, 70, 44]],
-    4:  [[2, 50, 32]],
-    5:  [[2, 67, 43]],
-    6:  [[4, 43, 27]],
-    7:  [[4, 49, 31]],
-    8:  [[2, 60, 38], [2, 61, 39]],
-    9:  [[3, 58, 36], [2, 59, 37]],
-    10: [[4, 69, 43], [1, 70, 44]]
-  };
-  var ALIGN = { 1: [], 2: [6, 18], 3: [6, 22], 4: [6, 26], 5: [6, 30], 6: [6, 34], 7: [6, 22, 38], 8: [6, 24, 42], 9: [6, 26, 46], 10: [6, 28, 50] };
-  var REMAINDER = { 1: 0, 2: 7, 3: 7, 4: 7, 5: 7, 6: 7, 7: 0, 8: 0, 9: 0, 10: 0 };
-
-  function utf8Bytes(str) {
-    var out = [], i, c;
-    for (i = 0; i < str.length; i++) {
-      c = str.charCodeAt(i);
-      if (c < 0x80) out.push(c);
-      else if (c < 0x800) { out.push(0xc0 | (c >> 6), 0x80 | (c & 63)); }
-      else if (c >= 0xd800 && c <= 0xdbff) {
-        var c2 = str.charCodeAt(++i);
-        var cp = 0x10000 + ((c - 0xd800) << 10) + (c2 - 0xdc00);
-        out.push(0xf0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));
-      } else { out.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63)); }
-    }
-    return out;
-  }
-
-  function dataCapacityBits(v) {
-    var total = 0, i;
-    for (i = 0; i < ECC_M[v].length; i++) total += ECC_M[v][i][0] * ECC_M[v][i][2];
-    return total * 8;
-  }
-
-  function chooseVersion(byteLen) {
-    for (var v = 1; v <= 10; v++) {
-      var ccBits = v < 10 ? 8 : 16;
-      var need = 4 + ccBits + byteLen * 8;
-      if (need <= dataCapacityBits(v)) return v;
-    }
-    throw new Error('QR data too long');
-  }
-
-  function buildData(bytes, v) {
-    var bits = [];
-    function push(val, len) { for (var i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); }
-    push(4, 4); // byte mode
-    push(bytes.length, v < 10 ? 8 : 16);
-    for (var i = 0; i < bytes.length; i++) push(bytes[i], 8);
-    var cap = dataCapacityBits(v);
-    var term = Math.min(4, cap - bits.length);
-    push(0, term);
-    while (bits.length % 8 !== 0) bits.push(0);
-    var dataCw = [];
-    for (i = 0; i < bits.length; i += 8) {
-      var b = 0;
-      for (var j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
-      dataCw.push(b);
-    }
-    var pad = [0xEC, 0x11], p = 0;
-    while (dataCw.length * 8 < cap) { dataCw.push(pad[p % 2]); p++; }
-    return dataCw;
-  }
-
-  var EXP = [], LOG = [];
-  (function () {
-    var x = 1;
-    for (var i = 0; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11d; }
-    for (i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
-  })();
-  function gmul(a, b) { if (a === 0 || b === 0) return 0; return EXP[(LOG[a] + LOG[b]) % 255]; }
-  function rsGenPoly(n) {
-    var poly = [1];
-    for (var i = 0; i < n; i++) {
-      var next = new Array(poly.length + 1).fill(0);
-      for (var j = 0; j < poly.length; j++) {
-        next[j] ^= gmul(poly[j], 1);
-        next[j + 1] ^= gmul(poly[j], EXP[i]);
-      }
-      poly = next;
-    }
-    return poly;
-  }
-  function rsRemainder(data, eccLen) {
-    var gen = rsGenPoly(eccLen);
-    var res = data.slice().concat(new Array(eccLen).fill(0));
-    for (var i = 0; i < data.length; i++) {
-      var factor = res[i];
-      if (factor === 0) continue;
-      for (var j = 0; j < gen.length; j++) res[i + j] ^= gmul(gen[j], factor);
-    }
-    return res.slice(data.length);
-  }
-
-  function interleave(dataCw, v) {
-    var spec = ECC_M[v], blocks = [], offset = 0, i, b;
-    for (i = 0; i < spec.length; i++) {
-      var n = spec[i][0], dlen = spec[i][2], elen = spec[i][1] - dlen;
-      for (b = 0; b < n; b++) {
-        var d = dataCw.slice(offset, offset + dlen); offset += dlen;
-        blocks.push({ d: d, e: rsRemainder(d, elen) });
-      }
-    }
-    var out = [], maxD = 0, maxE = 0;
-    for (i = 0; i < blocks.length; i++) { maxD = Math.max(maxD, blocks[i].d.length); maxE = Math.max(maxE, blocks[i].e.length); }
-    for (i = 0; i < maxD; i++) for (b = 0; b < blocks.length; b++) if (i < blocks[b].d.length) out.push(blocks[b].d[i]);
-    for (i = 0; i < maxE; i++) for (b = 0; b < blocks.length; b++) if (i < blocks[b].e.length) out.push(blocks[b].e[i]);
-    return out;
-  }
-
-  function bchFormat(maskIdx) {
-    var data = (0 << 3) | maskIdx; // ECC level M = 00
-    var rem = data << 10;
-    for (var i = 14; i >= 10; i--) if ((rem >> i) & 1) rem ^= 0x537 << (i - 10);
-    return ((data << 10) | rem) ^ 0x5412;
-  }
-  function bchVersion(v) {
-    var rem = v << 12;
-    for (var i = 17; i >= 12; i--) if ((rem >> i) & 1) rem ^= 0x1f25 << (i - 12);
-    return (v << 12) | rem;
-  }
-
-  function makeMatrix(v, codewords, maskIdx) {
-    var size = 17 + 4 * v;
-    var m = [], fn = [], r, c;
-    for (r = 0; r < size; r++) { m.push(new Array(size).fill(0)); fn.push(new Array(size).fill(false)); }
-    function set(r, c, val) { m[r][c] = val ? 1 : 0; fn[r][c] = true; }
-    // finder patterns
-    function finder(r0, c0) {
-      for (r = -1; r <= 7; r++) for (c = -1; c <= 7; c++) {
-        var rr = r0 + r, cc = c0 + c;
-        if (rr < 0 || cc < 0 || rr >= size || cc >= size) continue;
-        var on = (r >= 0 && r <= 6 && (c === 0 || c === 6)) || (c >= 0 && c <= 6 && (r === 0 || r === 6)) || (r >= 2 && r <= 4 && c >= 2 && c <= 4);
-        set(rr, cc, on);
-      }
-    }
-    finder(0, 0); finder(0, size - 7); finder(size - 7, 0);
-    // timing
-    for (var i = 8; i < size - 8; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
-    // alignment
-    var al = ALIGN[v];
-    for (var a = 0; a < al.length; a++) for (var b2 = 0; b2 < al.length; b2++) {
-      var ar = al[a], ac = al[b2];
-      if ((ar === 6 && ac === 6) || (ar === 6 && ac === size - 7) || (ar === size - 7 && ac === 6)) continue;
-      for (r = -2; r <= 2; r++) for (c = -2; c <= 2; c++) set(ar + r, ac + c, Math.max(Math.abs(r), Math.abs(c)) !== 1);
-    }
-    // format info areas reserved (write later)
-    function reserveFormat() {
-      for (var k = 0; k <= 8; k++) { if (k !== 6) { fn[8][k] = true; fn[k][8] = true; } }
-      fn[8][8] = true;
-      for (k = 0; k < 8; k++) { fn[8][size - 1 - k] = true; fn[size - 1 - k][8] = true; }
-    }
-    reserveFormat();
-    if (v >= 7) {
-      for (var k2 = 0; k2 < 18; k2++) {
-        var rr2 = Math.floor(k2 / 3), cc2 = k2 % 3;
-        fn[size - 11 + cc2][rr2] = true;
-        fn[rr2][size - 11 + cc2] = true;
-      }
-    }
-    // place data
-    var bitIdx = 0, totalBits = codewords.length * 8 + REMAINDER[v];
-    var upward = true;
-    for (var col = size - 1; col > 0; col -= 2) {
-      if (col === 6) col--;
-      for (var rowStep = 0; rowStep < size; rowStep++) {
-        var row = upward ? size - 1 - rowStep : rowStep;
-        for (var cStep = 0; cStep < 2; cStep++) {
-          var cc3 = col - cStep;
-          if (fn[row][cc3]) continue;
-          var bit = 0;
-          if (bitIdx < totalBits) {
-            var byteI = bitIdx >> 3, bitI = 7 - (bitIdx & 7);
-            bit = byteI < codewords.length ? (codewords[byteI] >> bitI) & 1 : 0;
-            bitIdx++;
-          }
-          m[row][cc3] = bit;
-        }
-      }
-      upward = !upward;
-    }
-    // apply mask
-    for (r = 0; r < size; r++) for (c = 0; c < size; c++) {
-      if (fn[r][c]) continue;
-      var inv = false;
-      switch (maskIdx) {
-        case 0: inv = (r + c) % 2 === 0; break;
-        case 1: inv = r % 2 === 0; break;
-        case 2: inv = c % 3 === 0; break;
-        case 3: inv = (r + c) % 3 === 0; break;
-        case 4: inv = (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0; break;
-        case 5: inv = ((r * c) % 2) + ((r * c) % 3) === 0; break;
-        case 6: inv = (((r * c) % 2) + ((r * c) % 3)) % 2 === 0; break;
-        case 7: inv = (((r + c) % 2) + ((r * c) % 3)) % 2 === 0; break;
-      }
-      if (inv) m[r][c] ^= 1;
-    }
-    // format info (two copies, LSB-first per bit index)
-    var fmt = bchFormat(maskIdx);
-    var bit = function (i) { return (fmt >> i) & 1; };
-    for (var k3 = 0; k3 <= 5; k3++) m[k3][8] = bit(k3);
-    m[7][8] = bit(6);
-    m[8][8] = bit(7);
-    m[8][7] = bit(8);
-    for (k3 = 9; k3 <= 14; k3++) m[8][14 - k3] = bit(k3);
-    for (k3 = 0; k3 <= 7; k3++) m[8][size - 1 - k3] = bit(k3);
-    for (k3 = 8; k3 <= 14; k3++) m[size - 15 + k3][8] = bit(k3);
-    m[size - 8][8] = 1; // dark module
-    // version info
-    if (v >= 7) {
-      var ver = bchVersion(v);
-      for (var k4 = 0; k4 < 18; k4++) {
-        var bitv = (ver >> k4) & 1;
-        var rr4 = Math.floor(k4 / 3), cc4 = k4 % 3;
-        m[size - 11 + cc4][rr4] = bitv;
-        m[rr4][size - 11 + cc4] = bitv;
-      }
-    }
-    return m;
-  }
-
-  function penalty(m) {
-    var size = m.length, score = 0, r, c, i;
-    for (r = 0; r < size; r++) {
-      var run = 1;
-      for (c = 1; c < size; c++) {
-        if (m[r][c] === m[r][c - 1]) run++;
-        else { if (run >= 5) score += 3 + (run - 5); run = 1; }
-      }
-      if (run >= 5) score += 3 + (run - 5);
-    }
-    for (c = 0; c < size; c++) {
-      run = 1;
-      for (r = 1; r < size; r++) {
-        if (m[r][c] === m[r - 1][c]) run++;
-        else { if (run >= 5) score += 3 + (run - 5); run = 1; }
-      }
-      if (run >= 5) score += 3 + (run - 5);
-    }
-    for (r = 0; r < size - 1; r++) for (c = 0; c < size - 1; c++) {
-      var v = m[r][c];
-      if (v === m[r][c + 1] && v === m[r + 1][c] && v === m[r + 1][c + 1]) score += 3;
-    }
-    var pat1 = [1,0,1,1,1,0,1,0,0,0,0], pat2 = [0,0,0,0,1,0,1,1,1,0,1];
-    function match(arr, start, pat) {
-      for (var k = 0; k < pat.length; k++) if (arr[start + k] !== pat[k]) return false;
-      return true;
-    }
-    for (r = 0; r < size; r++) {
-      var rowArr = m[r];
-      for (c = 0; c + 11 <= size; c++) if (match(rowArr, c, pat1) || match(rowArr, c, pat2)) score += 40;
-    }
-    for (c = 0; c < size; c++) {
-      var colArr = [];
-      for (r = 0; r < size; r++) colArr.push(m[r][c]);
-      for (i = 0; i + 11 <= size; i++) if (match(colArr, i, pat1) || match(colArr, i, pat2)) score += 40;
-    }
-    var dark = 0;
-    for (r = 0; r < size; r++) for (c = 0; c < size; c++) dark += m[r][c];
-    var pct = dark * 100 / (size * size);
-    score += Math.floor(Math.abs(pct - 50) / 5) * 10;
-    return score;
-  }
-
-  function encode(text) {
-    var bytes = utf8Bytes(text);
-    var v = chooseVersion(bytes.length);
-    var dataCw = buildData(bytes, v);
-    var all = interleave(dataCw, v);
-    var best = null, bestScore = Infinity;
-    for (var mask = 0; mask < 8; mask++) {
-      var m = makeMatrix(v, all, mask);
-      var s = penalty(m);
-      if (s < bestScore) { bestScore = s; best = m; }
-    }
-    return best;
-  }
-
-  function toSVG(matrix, opts) {
-    opts = opts || {};
-    var quiet = opts.quiet == null ? 4 : opts.quiet;
-    var size = matrix.length;
-    var dim = size + quiet * 2;
-    var path = [];
-    for (var r = 0; r < size; r++) for (var c = 0; c < size; c++) if (matrix[r][c]) path.push('M' + (c + quiet) + ' ' + (r + quiet) + 'h1v1h-1z');
-    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + dim + ' ' + dim + '" shape-rendering="crispEdges">' +
-      '<rect width="' + dim + '" height="' + dim + '" fill="' + (opts.light || '#ffffff') + '"/>' +
-      '<path d="' + path.join('') + '" fill="' + (opts.dark || '#000000') + '"/></svg>';
-  }
-
-  var api = { encode: encode, toSVG: toSVG };
-  if (typeof module !== 'undefined' && module.exports) module.exports = api;
-  else root.KhatmaQR = api;
-})(typeof window !== 'undefined' ? window : this);
-
-</script>
 <script>
 /* ختمة — مولّد QR بسيط (byte mode, ECC M, v1..v10). بدون أي اعتماد خارجي. */
 (function (root) {
@@ -965,8 +667,17 @@ function renderBook(r){
   Array.prototype.forEach.call(box.querySelectorAll('.slot.free'), function(b){
     b.onclick = function(){
       var iso = b.getAttribute('data-iso');
-      if(!confirm('تحجز الساعة ' + fmtTime(iso) + '؟')) return;
-      b.disabled = true;
+      var old = box.querySelector('.cbar'); if(old && old.parentNode) old.parentNode.removeChild(old);
+      var grid = box.querySelector('.slots');
+      var bar = document.createElement('div');
+      bar.className = 'cbar';
+      bar.innerHTML = '<div class="q">تأكيد الحجز — الساعة ' + fmtTime(iso) + '</div>' +
+        '<div class="hint">رقمك في الدور هيظهر بعد التأكيد.</div>' +
+        '<div class="mini"><button class="ok" id="cbyes">أكد الحجز</button><button id="cbno">رجوع</button></div>';
+      grid.parentNode.insertBefore(bar, grid.nextSibling);
+      bar.querySelector('#cbno').onclick = function(){ bar.parentNode.removeChild(bar); };
+      bar.querySelector('#cbyes').onclick = function(){
+      var yb = bar.querySelector('#cbyes'); if(yb) yb.disabled = true;
       api({action:'book', slug:BK.slug, phone:BK.phone, day:BK.day, iso:iso, name:(state.customer && state.customer.name) || ''}).then(function(res){
         if(!res.ok){
           var msg = res.error === 'taken' ? 'الميعاد ده اتحجز، اختار تاني.' : (res.error === 'already' ? 'عندك حجز بالفعل.' : (res.error === 'past' ? 'الميعاد ده عدّى.' : 'مش قادر أحجز.'));
@@ -976,15 +687,26 @@ function renderBook(r){
         }
         toast('اتحجز ✓ رقمك ' + res.booking.queue_no);
         loadBook(BK.slug, BK.phone, res.booking.day);
-      }).catch(function(){ b.disabled = false; });
+      }).catch(function(){ if(yb) yb.disabled = false; });
+      };
     };
   });
   var cb = document.getElementById('cancelbk');
   if(cb) cb.onclick = function(){
-    if(!confirm('تلغي الحجز؟')) return;
-    api({action:'cancel', slug:BK.slug, phone:BK.phone, id:r.mine.id}).then(function(){
-      toast('اتلغى الحجز'); loadBook(BK.slug, BK.phone, BK.day);
-    });
+    var oldc = box.querySelector('.cbar'); if(oldc && oldc.parentNode) oldc.parentNode.removeChild(oldc);
+    var cbar = document.createElement('div');
+    cbar.className = 'cbar';
+    cbar.innerHTML = '<div class="q">تلغي حجزك الساعة ' + fmtTime(r.mine.iso) + '؟</div>' +
+      '<div class="hint">الميعاد هيتاح لحد تاني.</div>' +
+      '<div class="mini"><button class="bad" id="cnyes">أيوه، الغي</button><button id="cnno">رجوع</button></div>';
+    var card = cb.closest ? cb.closest('.card') : cb.parentNode.parentNode;
+    card.appendChild(cbar);
+    cbar.querySelector('#cnno').onclick = function(){ cbar.parentNode.removeChild(cbar); };
+    cbar.querySelector('#cnyes').onclick = function(){
+      api({action:'cancel', slug:BK.slug, phone:BK.phone, id:r.mine.id}).then(function(){
+        toast('اتلغى الحجز'); loadBook(BK.slug, BK.phone, BK.day);
+      });
+    };
   };
 }
 
