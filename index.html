@@ -120,6 +120,9 @@ input:focus,select:focus{border-color:var(--gold-2);box-shadow:0 0 0 3px rgba(21
 .cbar{margin-top:12px;padding:12px;border-radius:12px;border:1px solid rgba(217,178,95,.35);background:rgba(217,178,95,.08)}
 .cbar .q{font-size:14.5px;font-weight:600;color:var(--cream);margin-bottom:2px}
 .cbar .hint{font-size:12px;color:var(--muted)}
+.pasttog{margin-top:10px;width:100%;min-height:38px;border-radius:10px;border:1px dashed var(--line);background:transparent;color:var(--muted);font-family:inherit;font-size:12.5px;cursor:pointer}
+.pastlist[hidden]{display:none}
+.pastlist{margin-top:8px}
 .brow{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
 .brow:last-child{border-bottom:0}
 .brow .qn{width:34px;height:34px;border-radius:10px;background:rgba(217,178,95,.14);color:var(--gold);display:grid;place-items:center;font-weight:700;font-size:14px;flex:0 0 auto}
@@ -629,6 +632,9 @@ function loadBook(slug, phone, day){
   box.innerHTML = '<div class="card"><div class="skel" style="height:70px"></div></div>';
   api({action:'slots', slug:slug, phone:phone, day:BK.day}).then(function(r){
     if(!r.ok){ box.innerHTML = ''; return; }
+    if(!r.mine && r.day === dayStr(0) && r.slots.length && r.slots.every(function(x){ return x.status === 'past'; })){
+      loadBook(slug, phone, dayStr(1)); return;
+    }
     renderBook(r);
   }).catch(function(){ box.innerHTML = ''; });
 }
@@ -649,18 +655,26 @@ function renderBook(r){
       '<div class="chips"><button data-day="' + today + '" class="' + (r.day === today ? 'on' : '') + '">النهاردة</button>' +
       '<button data-day="' + tom + '" class="' + (r.day === tom ? 'on' : '') + '">بكرة</button></div>' +
       '<div class="slots">';
-    r.slots.forEach(function(sl){
+    var pasts = r.slots.filter(function(x){ return x.status === 'past'; });
+    var up = r.slots.filter(function(x){ return x.status !== 'past'; });
+    up.forEach(function(sl){
       var cls = sl.status, label = fmtTime(sl.iso), note = '';
       if(sl.status === 'booked') note = 'محجوز';
-      else if(sl.status === 'past') note = 'عدّى';
       html += '<button class="slot ' + cls + '" data-iso="' + sl.iso + '"' + (sl.status === 'free' ? '' : ' disabled') + '>' + label + (note ? '<small>' + note + '</small>' : '') + '</button>';
     });
     html += '</div>';
-    if(!r.slots.length) html += '<p class="tiny" style="margin-top:10px">مفيش مواعيد متاحة في اليوم ده.</p>';
+    if(pasts.length){
+      html += '<button class="pasttog" id="pasttog">المواعيد اللي فاتت (' + pasts.length + ')</button><div class="slots pastlist" id="pastlist" hidden>';
+      pasts.forEach(function(sl){ html += '<button class="slot past" disabled>' + fmtTime(sl.iso) + '<small>عدّى</small></button>'; });
+      html += '</div>';
+    }
+    if(!up.length) html += '<p class="tiny" style="margin-top:10px">' + (pasts.length ? 'مفيش مواعيد فاضلة النهاردة — شوف بكرة.' : 'مفيش مواعيد متاحة في اليوم ده.') + '</p>';
     html += '<div class="tiny" style="margin-top:10px">مدة الحلقة ' + r.slot_minutes + ' دقيقة · من ' + r.open_hour + ' لـ ' + r.close_hour + '</div>' +
       '<div class="err" id="bkerr"></div></div>';
   }
   box.innerHTML = html;
+  var pt = document.getElementById('pasttog');
+  if(pt) pt.onclick = function(){ var pl = document.getElementById('pastlist'); if(pl) pl.hidden = !pl.hidden; };
   Array.prototype.forEach.call(box.querySelectorAll('.chips button'), function(b){
     b.onclick = function(){ loadBook(BK.slug, BK.phone, b.getAttribute('data-day')); };
   });
